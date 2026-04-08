@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+opencv-python-headless
+numpy
+insightface
+google-cloud-storage
+pydantic
+pickle5; python_version < '3.8'
+onnxruntime

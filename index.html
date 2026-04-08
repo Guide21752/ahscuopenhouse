@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHOTO AHSCU OPEN HOUSE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CVWRTRJWT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0CVWRTRJWT');
+    </script>
+    <style>
+                /* 🌟 นำเข้าฟอนต์ TAN Mon Cheri จากไฟล์ในโฟลเดอร์ 🌟 */
+        @font-face {
+            font-family: 'TAN Mon Cheri';
+            src: url('TAN-MON CHERI-Regular.otf') format('opentype'); /* 👈 เปลี่ยนชื่อไฟล์ตรงนี้ให้ตรงกับที่คุณมี */
+            font-weight: normal;
+            font-style: normal;
+        }
+        /* 🎨 ระบบสีตามธีม */
+        :root {
+            --main-green-light: #ABD184;
+            --main-teal: #417A74;
+            --main-blue: #8BBFE9;
+            --sub-orange: #E2A66F;
+            --sub-red: #CE3954;
+            --sub-off-white: #FFFBF4;
+            --sub-muted-green: #729D87;
+            --sub-yellow-pale: #F0E79F;
+            --primary: var(--main-blue);
+            --text-main: var(--main-teal);
+            --bg-glass: rgba(255, 251, 244, 0.75);
+            --bg-glass-dark: rgba(65, 122, 116, 0.7);
+            --primary-glow: rgba(139, 191, 233, 0.6);
+        }
+
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'TAN Mon Cheri','Prompt', sans-serif; background-color: var(--sub-yellow-pale); box-sizing: border-box; }
+        * { box-sizing: inherit; } 
+
+        #camera-viewport { width: 100vw; height: 100vh; overflow: hidden; position: relative; background-color: var(--sub-yellow-pale); }
+
+        /* ฉากหลัง Parallax */
+        #bg-layer { position: absolute; top: 0; left: 0; width: 150vw; height: 100vh; background-image: url('Poster.png'); background-size: cover; background-position: left center; transition: transform 1.5s ease-in-out; z-index: 0; }
+
+        /* กล่องเนื้อหาที่เลื่อนได้ (หน้า 1 ไป หน้า 2) */
+        #world { display: flex; width: 200vw; height: 100vh; background: transparent; transition: transform 1.5s ease-in-out; z-index: 1; position: relative; }
+        .page { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+
+        /* หัวข้อใหญ่หน้า 1 */
+        .title-box { position: absolute; top: 5%; left: 5%; z-index: 10; max-width: 90%; }
+        .title-box h1 { font-size: 2.2rem; margin-bottom: 0; background: linear-gradient(to right, #ffffff, var(--sub-yellow-pale), var(--sub-orange), #ffffff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(2px 5px 8px rgba(0,0,0,0.6)); animation: shineTitle 5s linear infinite; display: inline-block; }
+        .title-box p { font-size: 0.95rem; margin-top: 5px; opacity: 0.95; color: white; text-shadow: 1px 2px 5px rgba(0,0,0,0.8); }
+        @keyframes shineTitle { to { background-position: 200% center; } }
+
+        /* ป้ายอธิบายการใช้งาน */
+        .info-badge { position: absolute; bottom: 80px; right: 15px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 15px; border-radius: 20px; font-size: 0.75rem; color: var(--text-main); box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.4); z-index: 10; font-weight: 600; }
+
+        /* --- ☁️ ข้อความลอยไปมา --- */
+        #cloud-container { position: absolute; width: 100%; height: 100%; }
+        .floating-msg { position: absolute; white-space: nowrap; background: rgba(255, 255, 255, 0.95); color: var(--text-main); padding: 5px 12px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); animation: cloudMove linear infinite; z-index: 5; border: 1px solid var(--primary); display: flex; align-items: center; gap: 6px; left: -300px; }
+        @keyframes cloudMove { 0% { transform: translateX(0); } 100% { transform: translateX(130vw); } }
+        .float-profile-img { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; }
+
+        /* --- 🎈 บอลลูน --- */
+        #balloon-wrapper { position: absolute; left: 10vw; top: 40vh; width: 140px; cursor: pointer; z-index: 100; transition: all 1.5s ease-in-out, opacity 1s ease; }
+        .balloon-img { width: 100%; display: block; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); }
+        
+        .floating { animation: floatAnim 4s ease-in-out infinite; }
+        @keyframes floatAnim { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-25px) rotate(2deg); } }
+        
+        .fly-away { left: 120vw !important; top: 15vh !important; transform: scale(0.6); opacity: 0; }
+
+        /* ป้ายคำแนะนำ "คลิกอัปโหลดรูป" */
+        .upload-hint { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.95); color: var(--sub-red); padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border: 2px solid var(--sub-red); pointer-events: none; animation: bounceHint 2s infinite ease-in-out; }
+        .upload-hint::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-width: 8px 8px 0; border-style: solid; border-color: var(--sub-red) transparent transparent transparent; }
+        @keyframes bounceHint { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+
+        .basket-box { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; background: var(--sub-orange); border: 2px solid white; border-radius: 8px; overflow: hidden; display: none; box-shadow: 0 5px 10px rgba(0,0,0,0.4); }
+        .basket-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- 📝 กล่องข้อความและแบบฟอร์ม --- */
+        .input-group { position: absolute; bottom: -160px; left: 50%; transform: translateX(-50%); display: none; flex-direction: column; gap: 5px; align-items: center; width: 220px; }
+        .ig-input-wrapper { background: white; width: 100%; border-radius: 15px; padding: 0 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; }
+        .ig-input-wrapper input, #msg-input { font-size: 0.8rem; padding: 8px; border-radius: 15px; border: none; width: 100%; text-align: center; font-family: 'Prompt'; color: var(--text-main); outline: none;}
+        #msg-input { box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .consent-box { background: var(--bg-glass-dark); color: white; padding: 5px 10px; border-radius: 10px; font-size: 0.7rem; width: 100%; display: flex; justify-content: center; align-items: center; gap: 5px; cursor: pointer;}
+        
+        #depart-btn { background: linear-gradient(135deg, var(--main-teal), #2b524e); color: white; border: none; padding: 10px 15px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; width: 100%; cursor: pointer; box-shadow: 0 4px 10px rgba(65, 122, 116, 0.4); transition: 0.3s; }
+        #depart-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(65, 122, 116, 0.6); }
+
+        /* --- 🔍 หน้า 2 --- */
+        .search-layout { display: flex; flex-direction: column; height: 100vh; width: 100%; padding: 10px; gap: 10px; position: relative; z-index: 2; overflow-y: auto; }
+        
+        .side-profile { background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 15px; padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .side-profile h3 { font-size: 1.1rem; margin-top: 0; color: var(--text-main); }
+        #refImageFrame { width: 120px; height: 120px; border-radius: 15px; border: 3px solid var(--sub-off-white); margin-bottom: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        #refImageFrame img { width: 100%; height: 100%; object-fit: cover; }
+        #refStatus { font-size: 0.8rem; margin: 0 0 10px 0; font-weight: bold;}
+        
+        .side-action-btns { display: flex; flex-direction: row; gap: 5px; width: 100%; }
+        .side-btn { padding: 10px; border-radius: 10px; font-size: 0.8rem; flex: 1; display: flex; justify-content: center; align-items: center; gap: 5px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; color: white;}
+        .btn-restart { background: linear-gradient(135deg, var(--sub-red), #a02840); box-shadow: 0 4px 10px rgba(206, 57, 84, 0.3);}
+        .btn-drive { background: linear-gradient(135deg, var(--sub-orange), #c78652); box-shadow: 0 4px 10px rgba(226, 166, 111, 0.3);}
+        .side-btn:hover { transform: translateY(-2px); }
+
+        .main-results { background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 15px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; flex-grow: 1; }
+        .main-results h2 { font-size: 1.3rem; margin-top: 0; color: var(--text-main); }
+        
+        #results { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; flex-grow: 1; align-content: start; padding-bottom: 10px; }
+        .img-card { border-radius: 8px; overflow: hidden; border: 2px solid var(--sub-off-white); aspect-ratio: 3/4; cursor: pointer; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+        .img-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px var(--primary-glow); border-color: var(--primary);}
+        .img-card img { width: 100%; height: 100%; object-fit: cover; }
+        .loader-text { font-size: 1rem; color: var(--main-teal); text-align: center; }
+
+        .pagination-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.1); margin-top: auto;}
+        .page-btn { background: white; border: 1px solid var(--sub-muted-green); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; color: var(--text-main); transition: 0.2s;}
+        .page-btn:hover { background: var(--sub-off-white); }
+        .page-btn.active { background: linear-gradient(135deg, var(--main-teal), #2b524e); color: white; border-color: transparent;}
+
+        /* Modal ซูมรูป */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; flex-direction: column; padding: 20px;}
+        .modal-img { max-width: 100%; max-height: 80vh; border-radius: 8px; border: 2px solid white; }
+        .close { position: absolute; top: 10px; right: 20px; color: white; font-size: 30px; cursor: pointer; z-index: 2001; }
+        .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.1); color: white; font-size: 1.5rem; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 2001; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); transition: 0.3s;}
+        .nav-arrow:hover { background: rgba(255, 255, 255, 0.4); transform: translateY(-50%) scale(1.1); }
+        .arrow-left { left: 10px; } .arrow-right { right: 10px; }
+        .dl-btn { margin-top: 15px; padding: 10px 20px; border-radius: 20px; font-size: 0.9rem; background: linear-gradient(135deg, var(--main-green-light), #82b05b); color: white; font-weight: bold; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(171, 209, 132, 0.4); transition: 0.3s;}
+        .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(171, 209, 132, 0.6); }
+
+        /* -------------------------------------------
+           🌐 แถบสปอนเซอร์ (CSS ชุดเดียวคุมท้ั้งเว็บ)
+           ------------------------------------------- */
+        
+        /* สไตล์โลโก้ (ใช้ร่วมกันท้ั้งสองหน้า) */
+        .sponsor-logo { max-width: 80%; max-height: 100%; position: absolute; opacity: 0; transition: opacity 1s ease-in-out; object-fit: contain;}
+        .sponsor-logo.active { opacity: 1; }
+
+        /* 💡 แถบสปอนเซอร์หน้าสอง (ด้านล่างโปรไฟล์ต้นแบบ) */
+        .sponsor-box { width: 100%; border-top: 2px solid rgba(0,0,0,0.05); padding-top: 15px; margin-top: auto; display: flex; flex-direction: column; align-items: center;}
+        .sponsor-box p { font-size: 0.7rem; color: #7f8c8d; margin: 0 0 10px 0; }
+        .sponsor-slideshow { width: 100%; height: 50px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center;}
+        
+        /* 🛡️ PDPA Popup (สไตล์ใหม่พรีเมียม) */
+        #pdpaOverlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 15px; }
+        .pdpa-box { background: var(--sub-off-white); padding: 30px; border-radius: 20px; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3); border: 2px solid var(--main-green-light); max-height: 90vh; overflow-y: auto; animation: slideUp 0.5s ease; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .pdpa-box h2 { color: var(--sub-red); margin-top: 0; font-size: 1.5rem; }
+        .pdpa-box p { color: var(--text-main); font-size: 0.9rem; line-height: 1.6; text-align: left; }
+        .pdpa-consent-label { font-size: 0.9rem; margin-bottom: 20px; font-weight: bold; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;}
+        .pdpa-consent-label input { transform: scale(1.3); accent-color: var(--main-green-light); cursor: pointer;}
+        .accept-pdpa-btn { font-size: 1rem; padding: 12px 20px; background: linear-gradient(135deg, var(--main-green-light), #82b05b); color: white; border: none; border-radius: 15px; width: 100%; font-family: 'Prompt'; font-weight: bold; cursor: pointer; transition: 0.3s;}
+        .accept-pdpa-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(171, 209, 132, 0.4); }
+        .accept-pdpa-btn:disabled { background: #bdc3c7; cursor: not-allowed; opacity: 0.7; }
+
+        /* ==================================================================================
+           🌐 🌟 ส่วนที่เพิ่ม/แก้ไข: RESPONSIVE SYSTEM (Media Queries)
+           ================------------------------------------------------------------------ */
+        
+        /* 💡 🛡️ 1. สไตล์สำหรับหน้าจอใหญ่ (คอมพิวเตอร์) --> ปล่อยไว้เหมือนเดิมครับ */
+        @media (min-width: 1025px) {
+            .title-box h1 { font-size: 3.8rem; filter: drop-shadow(3px 8px 12px rgba(0,0,0,0.7)); }
+            .title-box p { font-size: 1.3rem; }
+            .info-badge { font-size: 0.9rem; bottom: 20px; right: 20px; padding: 10px 20px; }
+            
+            /* สปอนเซอร์หน้าแรก (ขวาบน) */
+            .home-sponsor-bar { position: absolute; top: 20px; right: 20px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); padding: 10px 20px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.4); z-index: 10; }
+            .home-sponsor-bar p { font-size: 0.7rem; color: #7f8c8d; margin: 0 0 5px 0; font-weight: bold;}
+            .home-sponsor-slideshow { width: 150px; height: 60px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center;}
+
+            /* สปอนเซอร์หน้าสอง */
+            .sponsor-box { padding-top: 20px; margin-top: auto; }
+            .sponsor-slideshow { height: 70px; }
+
+            .floating-msg { font-size: 0.95rem; padding: 8px 20px; border-radius: 30px; }
+            .float-profile-img { width: 35px; height: 35px; }
+            #balloon-wrapper { width: 180px; left: 15vw; }
+            .upload-hint { font-size: 1rem; top: -45px; }
+            .basket-box { width: 60px; height: 60px; bottom: 10px; }
+            .input-group { width: 260px; bottom: -210px; gap: 8px; }
+            .ig-input-wrapper input, #msg-input { font-size: 0.9rem; padding: 10px; }
+            .consent-box { font-size: 0.8rem; padding: 8px 15px; }
+            #depart-btn { font-size: 1rem; padding: 12px 20px; }
+
+            .search-layout { flex-direction: row; padding: 40px; gap: 20px; height: 85vh; max-width: 1300px; margin: 40px auto; }
+            .side-profile { flex: 0 0 300px; padding: 25px; border-radius: 25px; height: 100%; }
+            .side-profile h3 { font-size: 1.3rem; margin-top: 0; }
+            #refImageFrame { width: 100%; height: 300px; border-radius: 20px; margin-bottom: 20px; }
+            #refStatus { font-size: 0.95rem; margin-bottom: 20px; }
+            .side-action-btns { flex-direction: column; gap: 10px; margin-top: auto; }
+            .side-btn { padding: 15px; font-size: 0.95rem; border-radius: 15px; }
+
+            .main-results { padding: 30px; border-radius: 25px; }
+            .main-results h2 { font-size: 1.5rem; }
+            #results { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 15px; }
+            .img-card { border-radius: 15px; aspect-ratio: auto; height: 200px;}
+            
+            .modal-img { max-height: 70vh; }
+            .nav-arrow { font-size: 2.5rem; width: 60px; height: 60px; }
+            .arrow-left { left: 5%; } .arrow-right { right: 5%; }
+        }
+
+        /* 💡 🛡️ 2. สไตล์สำหรับหน้าจอขนาดเล็ก --> กลาง (มือถือ) --> 🌟 แก้ปัญหาบังหัวข้อ */
+        @media (max-width: 1024px) {
+            
+            /* --- หน้าแรก --- */
+            
+            /* 🌟 แก้ปัญหาบังหัวข้อใหญ่: ย้ายสปอนเซอร์มาวางต่อด้านล่าง */
+            .title-box { position: relative; top: 0; left: 0; margin-top: 5vh; padding: 0 10px; display: flex; flex-direction: column; align-items: center; text-align: center;}
+            .title-box h1 { font-size: 2.2rem; }
+            
+            /* สปอนเซอร์หน้าแรก (ขวาบน) --> ย้ายลงมาเป็นแถบเล็กๆ ใต้หัวข้อ */
+            .home-sponsor-bar { display: none !important; }
+
+            /* ป้ายอธิบายการใช้งาน --> ปรับระยะลงมาเสมอกัน */
+            .info-badge { bottom: 100px; padding: 6px 12px; font-size: 0.7rem;}
+
+            /* --- หน้าสอง --- */
+            /* 🌟 แก้สัดส่วนหน้าสอง (ไอแพด) */
+            .search-layout { flex-direction: column; padding: 15px; gap: 15px; height: 100vh; width: 100%; margin: 0; max-height: 100vh;}
+            .side-profile { flex: 0 0 auto; padding: 20px; border-radius: 20px; width: 100%; height: auto; max-height: 50vh; overflow-y: auto;}
+            .side-profile h3 { font-size: 1.1rem; }
+            #refImageFrame { width: 150px; height: 150px; border-radius: 15px; margin-bottom: 15px; }
+            #refStatus { font-size: 0.8rem; margin-bottom: 15px; }
+            .side-action-btns { flex-direction: row; gap: 10px;}
+            .side-btn { padding: 12px; font-size: 0.85rem; border-radius: 12px;}
+
+            .main-results { padding: 20px; border-radius: 20px; flex-grow: 1;}
+            .main-results h2 { font-size: 1.3rem; }
+            #results { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px;}
+            .img-card { border-radius: 12px; height: 150px;}
+
+            .modal-img { max-height: 60vh; }
+            .nav-arrow { font-size: 2rem; width: 50px; height: 50px; }
+            .arrow-left { left: 10px; } .arrow-right { right: 10px; }
+        }
+
+        /* 💡 🛡️ 3. สไตล์เฉพาะสำหรับหน้าจอ "มือถือแนวตั้ง" เท่านั้น --> ปรับขนาดให้จิ๋วลง */
+        @media (max-width: 768px) {
+            .title-box h1 { font-size: 1.6rem; line-height: 1.3; }
+            .title-box p { font-size: 0.8rem; }
+            .home-sponsor-bar { margin-top: 5px; padding: 4px 10px;}
+            .home-sponsor-bar p { font-size: 0.55rem;}
+            .home-sponsor-slideshow { width: 80px; height: 30px;}
+
+            .floating-msg { font-size: 0.75rem; padding: 6px 15px; }
+            #balloon-wrapper { width: 120px; left: 15vw; }
+            .upload-hint { font-size: 0.8rem; top: -35px; }
+            .basket-box { width: 45px; height: 45px; }
+            .input-group { width: 180px; bottom: -180px; gap: 6px; }
+            .ig-input-wrapper input, #msg-input { font-size: 0.75rem; padding: 6px; }
+            .consent-box { font-size: 0.65rem; }
+            #depart-btn { font-size: 0.8rem; padding: 10px 15px; }
+
+            #refImageFrame { width: 100px; height: 100px; }
+            .side-profile h3 { font-size: 1rem; }
+            #refStatus { font-size: 0.75rem; }
+            .side-btn { padding: 10px; font-size: 0.8rem;}
+            
+            .main-results h2 { font-size: 1.1rem; }
+            #results { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;}
+            .img-card { height: 120px;}
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div id="pdpaOverlay" style="display: none;">
+    <div class="pdpa-box">
+        <h2><i class="fas fa-user-shield"></i> นโยบายความเป็นส่วนตัว (PDPA)</h2>
+        <p>เว็บไซต์ของเรามีการใช้เทคโนโลยีจดจำใบหน้าเพื่อประมวลผลการค้นหา โดยข้อมูลภาพถ่ายของคุณจะถูกใช้ เพื่อวัตถุประสงค์ในการเปรียบเทียบใบหน้าตามที่ระบุเท่านั้น เราจะไม่มีการจัดเก็บภาพถ่ายต้นฉบับไว้ในระบบ (หรือระบุระยะเวลาที่จัดเก็บ) และจะไม่มีการเปิดเผยข้อมูลต่อบุคคลภายนอกโดยไม่ได้รับอนุญาต</p>
+        <label class="pdpa-consent-label"><input type="checkbox" id="pdpa-checkbox" onchange="togglePdpaBtn()"> ข้าพเจ้าได้อ่านและยอมรับเงื่อนไขทั้งหมด</label>
+        <button class="accept-pdpa-btn" id="pdpa-btn" onclick="acceptPDPA()" disabled>เข้าสู่เว็บไซต์</button>
+    </div>
+</div>
+
+<div id="camera-viewport">
+    
+    <div id="bg-layer"></div>
+    
+    <div id="world">
+        <div class="page" id="page1">
+            <div id="cloud-container"></div> 
+            
+            <div class="title-box">
+                <h1><i class="fas fa-search-location"></i> [PHOTO]AHSCU OPEN HOUSE</h1>
+                <p>เปิดประตูสู่เส้นทางการเรียนรู้และแรงบันดาลใจ</p>
+            </div>
+
+            <div class="home-sponsor-bar">
+                <p>SUPPORTED BY</p>
+                <div class="home-sponsor-slideshow" id="homeSponsorSlideshow"></div>
+            </div>
+
+            <div class="info-badge">
+                <i class="fas fa-search"></i> เว็บไซต์สำหรับค้นหารูปภาพด้วยใบหน้าของคุณผ่านระบบ AI
+            </div>
+            
+            <div id="balloon-wrapper" class="floating" onclick="triggerUpload()">
+                <div class="upload-hint" id="uploadHint">กรุณาอัพโหลดรูปหน้าตรง</div>
+                <img src="ballon1.png" class="balloon-img" alt="Hot Air Balloon">
+                <div class="basket-box" id="basket"><img src="" id="userPhoto"></div>
+                <div class="input-group" id="action-group" onclick="event.stopPropagation()">
+                    <div class="ig-input-wrapper"><i class="fab fa-instagram"></i><input type="text" id="ig-input" placeholder="IG: @username (ไม่บังคับ)" maxlength="25"></div>
+                    <input type="text" id="msg-input" placeholder="อยากบอกอะไรกับงานนี้" maxlength="40">
+                    <label class="consent-box"><input type="checkbox" id="consent-check"> ยินยอมให้เผยแพร่รูปหน้าบนเว็ปไซต์ (ไม่บังคับ)</label>
+                    <button id="depart-btn" onclick="startJourney()">ออกเดินทาง! 🦅</button>
+                </div>
+            </div>
+            <input type="file" id="faceInput" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+        </div>
+
+        <div class="page" id="page2">
+            <div class="search-layout">
+                <div class="side-profile" id="sideProfilePage2">
+                    <h3><i class="fas fa-user-check"></i> Profile </h3>
+                    <div id="refImageFrame"><img src="" id="refImage" alt="Reference Image"></div>
+                    <p id="refStatus">รอรับข้อมูล...</p>
+                    
+                    <div class="sponsor-box">
+                        <p>ขอบคุณผู้สนับสนุนอีเวนต์</p>
+                        <div class="sponsor-slideshow" id="sideSponsorSlideshow"></div>
+                    </div>
+
+                    <div class="side-action-btns">
+                        <button class="side-btn btn-restart" onclick="resetJourney()"><i class="fas fa-undo"></i> ค้นหาใหม่</button>
+                        <a href="https://drive.google.com/drive/folders/1FCM5_3WZR2vRjpAXqqVCRCgpmllbiDT5?usp=sharing" target="_blank" class="side-btn btn-drive"><i class="fab fa-google-drive"></i> Drive รวม</a>
+                    </div>
+                </div>
+
+                <div class="main-results">
+                    <h2><i class="fas fa-satellite-dish"></i> Neural Search </h2>
+                    <div id="loader" class="loader-text" style="display: none;"><i class="fas fa-spinner fa-spin"></i> กำลังประมวลผล...</div>
+                    <div id="results"></div>
+                    <div id="pagination" class="pagination-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <button class="nav-arrow arrow-left" onclick="changeImage(-1)"><i class="fas fa-chevron-left"></i></button>
+    <img id="modalImg" class="modal-img">
+    <button class="nav-arrow arrow-right" onclick="changeImage(1)"><i class="fas fa-chevron-right"></i></button>
+    <button onclick="dl('large')" class="dl-btn"><i class="fas fa-download"></i> ดาวน์โหลดภา่พแบบ HD</button>
+</div>
+
+<script>
+    // 🌟 อย่าลืมเปลี่ยนเป็นลิงก์ Cloud Run ของคุณนะ!
+    const API_URL = "https://face-app-880558007992.asia-southeast1.run.app/search"; 
+    const MSG_API_URL = "https://face-app-880558007992.asia-southeast1.run.app/messages"; 
+
+    // ----------------------------------------------------------------------------------
+    // 🌟 🛠️ แก้ไขตรงนี้: คลังโลโก้สปอนเซอร์ (Sponsor Resource Bank)
+    // 🌟 อาจารย์แค่ใส่ไฟล์โลโก้ PNG พื้นหลังโปร่งใสเข้าไปในโฟลเดอร์ sponsors 
+    // 🌟 แล้วมาแก้รายชื่อไฟล์ตรงนี้ได้เลยครับ มันจะอัปเดตทั้งหน้า 1 และหน้า 2 อัตโนมัติ!
+    // ----------------------------------------------------------------------------------
+    const SPONSOR_LOGOS = [
+        "Spon/1.png",  // โลโก้ 1
+        "Spon/2.png",  // โลโก้ 2
+        "Spon/3.png", // โลโก้ 3
+        "Spon/4.png",  
+        "Spon/5.png",
+        "Spon/6.png",  
+        "Spon/7.png",
+        "Spon/8.png",  
+        "Spon/9.png",
+        "Spon/10.png",  
+        "Spon/11.png",
+        "Spon/12.png",  
+        "Spon/13.png",
+        "Spon/14.png",  
+        "Spon/15.png"
+    ];
+    
+    let allMatches = [];
+    let tinyImageBase64 = ""; 
+    let currentPage = 1;
+    const itemsPerPage = 12;
+
+    // --- 🛡️ PDPA System ---
+    function checkPDPA() {
+        if (!sessionStorage.getItem('pdpa_accepted_final_v13')) {
+            document.getElementById('pdpaOverlay').style.display = 'flex';
+        } else { loadFloatingMessages(); }
+    }
+    function togglePdpaBtn() { document.getElementById('pdpa-btn').disabled = !document.getElementById('pdpa-checkbox').checked; }
+    function acceptPDPA() {
+        if (!document.getElementById('pdpa-checkbox').checked) return; 
+        document.getElementById('pdpaOverlay').style.display = 'none';
+        sessionStorage.setItem('pdpa_accepted_final_v13', 'true');
+        loadFloatingMessages();
+    }
+    
+    // --- 🌟 Sponsor System (ชุดเดียวคุมทั้งเว็บ) ---
+    function initSponsorSystems() {
+        const homeSlideshow = document.getElementById('homeSponsorSlideshow');
+        const sideSlideshow = document.getElementById('sideSponsorSlideshow');
+        
+        if (SPONSOR_LOGOS.length === 0) return; // ไม่มีสปอนเซอร์ก็ไม่ต้องทำอะไร
+
+        // 1. สร้างแท็ก HTML สำหรับโลโก้ใส่เข้าไปในทั้งสองหน้า
+        SPONSOR_LOGOS.forEach((logoUrl, index) => {
+            // สร้างโลโก้สำหรับหน้า 1
+            const homeImg = document.createElement('img');
+            homeImg.src = logoUrl;
+            homeImg.className = `sponsor-logo ${index === 0 ? 'active' : ''}`; // ตัวแรกให้ active เลย
+            homeSlideshow.appendChild(homeImg);
+
+            // สร้างโลโก้สำหรับหน้า 2
+            const sideImg = document.createElement('img');
+            sideImg.src = logoUrl;
+            sideImg.className = `sponsor-logo ${index === 0 ? 'active' : ''}`; // ตัวแรกให้ active เลย
+            sideSlideshow.appendChild(sideImg);
+        });
+
+        // 2. เริ่มระบบสลับโลโก้ถ้ามีมากกว่า 1 โลโก้
+        if (SPONSOR_LOGOS.length > 1) {
+            let currentSponsorIndex = 0;
+            setInterval(() => {
+                // ดึงโลโก้ทั้งหมดจากทั้งสองหน้ามา
+                const allHomeLogos = homeSlideshow.querySelectorAll('.sponsor-logo');
+                const allSideLogos = sideSlideshow.querySelectorAll('.sponsor-logo');
+
+                // เอาคลาส active ออกจากโลโก้ปัจจุบันทั้งสองหน้า
+                allHomeLogos[currentSponsorIndex].classList.remove('active');
+                allSideLogos[currentSponsorIndex].classList.remove('active');
+
+                // เพิ่ม Index ไปอันถัดไป
+                currentSponsorIndex = (currentSponsorIndex + 1) % SPONSOR_LOGOS.length;
+
+                // เพิ่มคลาส active ให้โลโก้ใหม่ทั้งสองหน้า
+                allHomeLogos[currentSponsorIndex].classList.add('active');
+                allSideLogos[currentSponsorIndex].classList.add('active');
+            }, 3000); // สลับทุกๆ 3 วินาที
+        }
+    }
+
+    window.onload = function() {
+        checkPDPA();
+        initSponsorSystems(); // 🌟 เริ่มระบบโลโก้สปอนเซอร์ทันที
+    };
+
+    // --- ☁️ Floating Cloud System ---
+    async function loadFloatingMessages() {
+        try {
+            const res = await fetch(MSG_API_URL);
+            const data = await res.json();
+            const msgs = data.messages || [];
+            document.getElementById('cloud-container').innerHTML = '';
+            msgs.forEach(spawnCloud);
+        } catch (error) { console.log("⚠️ โหลดข้อความไม่สำเร็จ"); }
+    }
+
+    function spawnCloud(htmlContent) {
+        const container = document.getElementById('cloud-container');
+        const cloud = document.createElement('div');
+        cloud.className = 'floating-msg';
+        if (!htmlContent.includes('float-profile-img') && !htmlContent.includes('fa-instagram')) {
+            cloud.innerHTML = `<i class="fas fa-cloud" style="color:var(--primary);"></i> <span>${htmlContent}</span>`;
+        } else { cloud.innerHTML = htmlContent; }
+        cloud.style.top = `${Math.random() * 60 + 5}%`;
+        cloud.style.animationDuration = `${Math.random() * 20 + 15}s`;
+        container.appendChild(cloud);
+    }
+
+    // --- 🎈 Balloon & Upload System ---
+    function triggerUpload() {
+        if (document.getElementById('action-group').style.display === 'flex') return; 
+        document.getElementById('faceInput').click();
+    }
+    
+    function handleFileSelect(input) {
+        if (input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgData = e.target.result;
+                document.getElementById('userPhoto').src = imgData;
+                document.getElementById('basket').style.display = 'block'; 
+                document.getElementById('refImage').src = imgData;
+                document.getElementById('action-group').style.display = 'flex'; 
+
+                document.getElementById('uploadHint').style.display = 'none';
+
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 60; canvas.height = 60;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, 60, 60);
+                    tinyImageBase64 = canvas.toDataURL('image/jpeg', 0.5); 
+                };
+                img.src = imgData;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function startJourney() {
+        const balloon = document.getElementById('balloon-wrapper');
+        const world = document.getElementById('world');
+        const bgLayer = document.getElementById('bg-layer'); 
+        
+        const msgInput = document.getElementById('msg-input').value.trim();
+        const igInput = document.getElementById('ig-input').value.trim();
+        const isConsent = document.getElementById('consent-check').checked; 
+        
+        if (msgInput !== "" || igInput !== "" || isConsent) {
+            let finalHtml = "";
+            if (isConsent && tinyImageBase64 !== "") finalHtml += `<img src="${tinyImageBase64}" class="float-profile-img">`;
+            let textHtml = "";
+            if (igInput) textHtml += `<span style="color:#E1306C;"><i class="fab fa-instagram"></i> @${igInput.replace('@', '')}</span>`;
+            if (msgInput) textHtml += (igInput ? ` <span style="color:#ccc;">|</span> ` : "") + `<span>${msgInput}</span>`;
+            
+            if (textHtml !== "") finalHtml += textHtml;
+            else if (!isConsent) finalHtml = ""; 
+
+            if (finalHtml !== "") {
+                spawnCloud(finalHtml); 
+                fetch(MSG_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ html_content: finalHtml })
+                }).catch(e => console.log("⚠️ บันทึกข้อความไม่สำเร็จ"));
+            }
+        }
+
+        document.getElementById('action-group').style.display = 'none';
+        
+        balloon.classList.remove('floating');
+        balloon.classList.add('fly-away');
+
+        setTimeout(() => { 
+            world.style.transform = 'translateX(-100vw)'; 
+            bgLayer.style.transform = 'translateX(-50vw)'; 
+        }, 500);
+        
+        setTimeout(() => { executeSearchAPI(); }, 2500);
+    }
+
+    function resetJourney() {
+        const world = document.getElementById('world');
+        const bgLayer = document.getElementById('bg-layer');
+        const balloon = document.getElementById('balloon-wrapper');
+        
+        world.style.transform = 'translateX(0)';
+        bgLayer.style.transform = 'translateX(0)'; 
+        
+        balloon.style.transition = 'none'; 
+        balloon.classList.remove('fly-away');
+        balloon.classList.add('floating');
+        balloon.style.opacity = '1';
+
+        document.getElementById('basket').style.display = 'none';
+        document.getElementById('faceInput').value = '';
+        document.getElementById('action-group').style.display = 'none';
+        document.getElementById('results').innerHTML = '';
+        document.getElementById('pagination').innerHTML = '';
+        
+        document.getElementById('uploadHint').style.display = 'block';
+        
+        setTimeout(() => { balloon.style.transition = 'all 1.5s ease-in-out, opacity 1s ease'; }, 100);
+    }
+
+    // --- 🔎 AI Search System ---
+    async function executeSearchAPI() {
+        const file = document.getElementById('faceInput').files[0];
+        const loader = document.getElementById('loader');
+        const resultsDiv = document.getElementById('results');
+        const paginationDiv = document.getElementById('pagination');
+        const refStatus = document.getElementById('refStatus');
+
+        resultsDiv.innerHTML = ""; paginationDiv.innerHTML = ""; loader.style.display = "block";
+        refStatus.innerText = "กำลังสแกนฐานข้อมูล...";
+
+        const fd = new FormData(); fd.append('file', file);
+
+        try {
+            const res = await fetch(API_URL, { method: 'POST', body: fd });
+            const data = await res.json();
+            allMatches = data.matches || [];
+            loader.style.display = "none";
+            
+            if(allMatches.length === 0) {
+                refStatus.innerText = "❌ ไม่พบรูปที่ตรงกัน";
+                refStatus.style.color = "var(--sub-red)";
+                resultsDiv.innerHTML = "<h3 style='color:var(--sub-red); text-align:center;'>หาไม่เจอครับ!</h3>";
+                return;
+            }
+
+            refStatus.innerText = `✅ พบคู่เหมือน ${allMatches.length} รูป!`;
+            refStatus.style.color = "var(--main-teal)";
+            currentPage = 1; renderGallery(); 
+        } catch (e) {
+            loader.style.display = "none";
+            refStatus.innerText = "⚠️ ระบบออฟไลน์";
+            resultsDiv.innerHTML = "<h3 style='color:var(--sub-red); text-align:center;'>⚠️ ขาดการติดต่อเซิร์ฟเวอร์</h3>";
+        }
+    }
+
+    function renderGallery() {
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = "";
+        const start = (currentPage - 1) * itemsPerPage;
+        const pageItems = allMatches.slice(start, start + itemsPerPage);
+        pageItems.forEach((item, index) => {
+            const globalIndex = start + index; 
+            resultsDiv.innerHTML += `<div class="img-card" onclick="openModal(${globalIndex})"><img src="${item.image}"></div>`;
+        });
+        renderPagination();
+    }
+
+    function renderPagination() {
+        const nav = document.getElementById('pagination');
+        nav.innerHTML = "";
+        const totalPages = Math.ceil(allMatches.length / itemsPerPage);
+        if(totalPages <= 1) return; 
+        for(let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+            btn.innerText = i;
+            btn.onclick = () => { currentPage = i; renderGallery(); document.querySelector('.main-results').scrollTo({ top: 0, behavior: 'smooth' });};
+            nav.appendChild(btn);
+        }
+    }
+
+    // --- 🖼️ Modal & Lightbox System ---
+    let currentIdx = 0;
+    function openModal(idx) { 
+        currentIdx = idx; 
+        document.getElementById('modalImg').src = allMatches[currentIdx].image; 
+        document.getElementById('imageModal').style.display = 'flex'; 
+    }
+    function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+    function changeImage(step) {
+        if (allMatches.length === 0) return;
+        currentIdx += step;
+        if (currentIdx >= allMatches.length) currentIdx = 0;
+        else if (currentIdx < 0) currentIdx = allMatches.length - 1;
+        document.getElementById('modalImg').src = allMatches[currentIdx].image; 
+    }
+    
+    document.addEventListener('keydown', function(event) {
+        if (document.getElementById('imageModal').style.display === 'flex') {
+            if (event.key === "ArrowLeft") changeImage(-1); if (event.key === "ArrowRight") changeImage(1);  if (event.key === "Escape") closeModal();        
+        }
+    });
+    
+    async function dl(type) { 
+        const btn = event.currentTarget;
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> โหลด...';
+        
+        const downloadUrl = (type === 'large') ? allMatches[currentIdx].original : allMatches[currentIdx].image;
+        fetch(downloadUrl).then(res => res.blob()).then(blob => {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "found_image.jpg"; a.click(); 
+            btn.innerHTML = originalHTML;
+        }).catch(() => {
+            alert("ดาวน์โหลดไม่สำเร็จ");
+            btn.innerHTML = originalHTML;
+        });
+    }
+</script>
+</body>
+</html>
